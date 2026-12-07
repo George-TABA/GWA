@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ღვინის ალიანსი</title>
+  <meta name="description" content="ღვინის ალიანსი — ქართველი მეღვინეების გაერთიანება.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@500;700&family=Noto+Sans+Georgian:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#top" class="logo">ღვინის <span>ალიანსი</span></a>
+      <button class="nav-toggle" aria-label="მენიუ" aria-expanded="false">☰</button>
+      <nav class="nav-links">
+        <a href="#about">ჩვენ შესახებ</a>
+        <a href="#regions">რეგიონები</a>
+        <a href="#members">წევრები</a>
+        <a href="#news">სიახლეები</a>
+        <a href="#join" class="btn btn-small">გაწევრიანება</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-content">
+        <p class="eyebrow">8000 წლის ტრადიცია</p>
+        <h1>ქართული ღვინის<br>ერთიანი ხმა</h1>
+        <p class="lead">ვაერთიანებთ მეღვინეებს, მევენახეებსა და ღვინის მოყვარულებს, რომ ქართული ღვინო მსოფლიოს გავაცნოთ.</p>
+        <div class="hero-actions">
+          <a href="#join" class="btn">გახდი წევრი</a>
+          <a href="#about" class="btn btn-ghost">გაიგე მეტი</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container two-col">
+        <div>
+          <h2>ჩვენ შესახებ</h2>
+          <p>ღვინის ალიანსი არის გაერთიანება, რომელიც მხარს უჭერს ქართულ მეღვინეობას — ქვევრის ტრადიციიდან თანამედროვე ღვინის ქარხნებამდე.</p>
+          <p>ჩვენი მიზანია ხარისხის ამაღლება, ექსპორტის ხელშეწყობა და ღვინის კულტურის შენარჩუნება.</p>
+        </div>
+        <ul class="stats">
+          <li><strong data-count="120">120+</strong><span>წევრი მარანი</span></li>
+          <li><strong data-count="10">10+</strong><span>ღვინის რეგიონი</span></li>
+          <li><strong data-count="500">500+</strong><span>ადგილობრივი ჯიში</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="regions" class="section section-alt">
+      <div class="container">
+        <h2>ღვინის რეგიონები</h2>
+        <div class="cards">
+          <article class="card"><h3>კახეთი</h3><p>საფერავი, რქაწითელი, ქვევრის ღვინოები.</p></article>
+          <article class="card"><h3>ქართლი</h3><p>ცქრიალა და მსუბუქი თეთრი ღვინოები.</p></article>
+          <article class="card"><h3>იმერეთი</h3><p>ცოლიკოური, ციცქა, კრახუნა.</p></article>
+          <article class="card"><h3>რაჭა-ლეჩხუმი</h3><p>ხვანჭკარა და ტვიში.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="members" class="section">
+      <div class="container">
+        <h2>წევრები</h2>
+        <p class="muted">აქ ჩაანაცვლე რეალური წევრების სია.</p>
+        <div class="filter">
+          <button class="chip active" data-filter="all">ყველა</button>
+          <button class="chip" data-filter="kakheti">კახეთი</button>
+          <button class="chip" data-filter="kartli">ქართლი</button>
+          <button class="chip" data-filter="imereti">იმერეთი</button>
+        </div>
+        <div class="cards members-list">
+          <article class="card member" data-region="kakheti"><h3>მარანი #1</h3><p>კახეთი</p></article>
+          <article class="card member" data-region="kakheti"><h3>მარანი #2</h3><p>კახეთი</p></article>
+          <article class="card member" data-region="kartli"><h3>მარანი #3</h3><p>ქართლი</p></article>
+          <article class="card member" data-region="imereti"><h3>მარანი #4</h3><p>იმერეთი</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="news" class="section section-alt">
+      <div class="container">
+        <h2>სიახლეები</h2>
+        <div class="cards">
+          <article class="card news"><time>2026</time><h3>სიახლის სათაური</h3><p>მოკლე აღწერა.</p></article>
+          <article class="card news"><time>2026</time><h3>სიახლის სათაური</h3><p>მოკლე აღწერა.</p></article>
+          <article class="card news"><time>2026</time><h3>სიახლის სათაური</h3><p>მოკლე აღწერა.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="join" class="section">
+      <div class="container narrow">
+        <h2>გაწევრიანება</h2>
+        <p>შეავსე ფორმა და დაგიკავშირდებით.</p>
+        <form class="join-form">
+          <label>სახელი / მარნის სახელი<input type="text" name="name" required></label>
+          <label>ელ-ფოსტა<input type="email" name="email" required></label>
+          <label>რეგიონი
+            <select name="region">
+              <option>კახეთი</option><option>ქართლი</option><option>იმერეთი</option>
+              <option>რაჭა-ლეჩხუმი</option><option>სხვა</option>
+            </select>
+          </label>
+          <label>შეტყობინება<textarea name="message" rows="4"></textarea></label>
+          <button type="submit" class="btn">გაგზავნა</button>
+          <p class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> ღვინის ალიანსი</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
