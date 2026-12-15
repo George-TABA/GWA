@@ -3,11 +3,11 @@ const opentype = require('opentype.js');
 const fs = require('fs');
 const path = require('path');
 
-const F = 'node_modules/@fontsource/noto-serif-georgian/files/noto-serif-georgian-'; // npm i opentype.js @fontsource/noto-serif-georgian
+const F = 'node_modules/@fontsource/noto-serif-georgian/files/noto-serif-georgian-';
 const fonts = (w) => ['georgian', 'latin'].map(s => { const b = require('fs').readFileSync(`${F}${s}-${w}-normal.woff`); return opentype.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); });
 const BOLD = fonts(700), SEMI = fonts(600);
 
-const W = 350, H = 250, INK = '#000';
+const W = 300, H = 350, INK = '#000';
 const out = [];
 const f = (n) => +n.toFixed(3);
 
@@ -106,15 +106,13 @@ function tendril(x, y, r, dir = 1, turns = 1.6, w = 0.45) {
   stroke(d, w);
 }
 
-// ---------- layout ----------
+// ---------- layout (portrait 300 x 350 mm) ----------
 const cx = W / 2;
 
-// Frame: outer thick line, inner thin line
+// Frame
 const o = 10, i2 = 13.5;
 out.push(`<rect x="${o}" y="${o}" width="${W - 2 * o}" height="${H - 2 * o}" fill="none" stroke="${INK}" stroke-width="1.2"/>`);
 out.push(`<rect x="${i2}" y="${i2}" width="${W - 2 * i2}" height="${H - 2 * i2}" fill="none" stroke="${INK}" stroke-width="0.4"/>`);
-
-// Corner ornaments: diamond rosette with small cross (Georgian motif)
 function corner(x, y) {
   const s = 5.5;
   fill(`M${x} ${y - s} L${x + s} ${y} L${x} ${y + s} L${x - s} ${y} Z`);
@@ -125,87 +123,64 @@ function corner(x, y) {
 [[o + 1.75, o + 1.75], [W - o - 1.75, o + 1.75], [o + 1.75, H - o - 1.75], [W - o - 1.75, H - o - 1.75]]
   .forEach(([x, y]) => corner(x, y));
 
-// Medallion
-const my = 88, R = 52;
-circle(cx, my, R, 1.0);
-circle(cx, my, R - 1.6, 0.35);
-circle(cx, my, R - 11, 0.6);
-// ring text
-ringText(SEMI, 'ღვინის ალიანსი', cx, my, R - 8.6, 5.6, 0, 0.06);
-ringTextBottom(SEMI, 'GEORGIA', cx, my, R - 4.0, 5.0, 0.28);
-// separators on the ring (left & right)
-[-90, 90].forEach(a => {
-  const rad = a * Math.PI / 180, rr = R - 6.3;
-  const x = cx + Math.sin(rad) * rr, y = my - Math.cos(rad) * rr;
-  fill(`M${f(x)} ${f(y - 2)} L${f(x + 2)} ${f(y)} L${f(x)} ${f(y + 2)} L${f(x - 2)} ${f(y)} Z`);
-});
-[-118, 118, -62, 62].forEach(a => {
-  const rad = a * Math.PI / 180, rr = R - 6.3;
-  circle(cx + Math.sin(rad) * rr, my - Math.cos(rad) * rr, 0.7);
-});
+// Logo (traced from the supplied GWA logo), centred
+const logoSvg = fs.readFileSync(process.argv[3], 'utf8');
+const vb = +logoSvg.match(/viewBox="0 0 ([\d.]+)/)[1];
+const inner = logoSvg.slice(logoSvg.indexOf('<g'), logoSvg.lastIndexOf('</g>') + 4)
+  .replace(/fill="#000000"/, `fill="${INK}"`);
+const D = 182, ly = 152;
+out.push(`<g transform="translate(${cx - D / 2} ${ly - D / 2}) scale(${f(D / vb)})">${inner}</g>`);
 
-// Centre: grape cluster with two leaves and tendril
-const gy = my - 5;
-stroke(`M${cx} ${gy - 6} C${cx - 1} ${gy - 10} ${cx + 3} ${gy - 13} ${cx + 1} ${gy - 17}`, 1.0);
-leaf(cx - 4, gy - 9, 15, -55);
-leaf(cx + 4, gy - 10, 13, 50);
-tendril(cx + 2, gy - 16, 4, 1, 1.5, 0.5);
-grapes(cx, gy, 2.8);
-
-// Side vines from medallion to the frame
-function vine(dir) {
-  const x0 = cx + dir * (R + 3), x1 = cx + dir * 150;
-  const yb = my;
-  let d = `M${f(x0)} ${yb}`;
-  const N = 80, amp = 6, waves = 2;
-  const pts = [];
-  for (let k = 0; k <= N; k++) {
-    const t = k / N;
-    const x = x0 + (x1 - x0) * t;
-    const y = yb + Math.sin(t * waves * 2 * Math.PI) * amp * (1 - t * .35);
-    pts.push([x, y]);
-    if (k) d += ` L${f(x)} ${f(y)}`;
+// Vine garland: symmetric wave from centre outwards at height y
+function garland(y, flip) {
+  const sgn = flip ? -1 : 1;
+  for (const dir of [-1, 1]) {
+    const x0 = cx + dir * 8, x1 = cx + dir * 118;
+    const N = 80, amp = 5, waves = 1.5, pts = [];
+    let d = '';
+    for (let k = 0; k <= N; k++) {
+      const t = k / N;
+      const x = x0 + (x1 - x0) * t;
+      const yy = y + sgn * Math.sin(t * waves * 2 * Math.PI) * amp * (1 - t * .4);
+      pts.push([x, yy]);
+      d += (k ? ' L' : 'M') + `${f(x)} ${f(yy)}`;
+    }
+    stroke(d, 0.9);
+    [0.18, 0.52, 0.85].forEach((t, i) => {
+      const [x, yy] = pts[Math.round(t * N)];
+      leaf(x, yy - sgn * 0.5, 12 * (1 - t * .3), (flip ? 180 : 0) + dir * (i % 2 ? 30 : -30));
+    });
+    [0.36, 0.99].forEach(t => {
+      const [x, yy] = pts[Math.round(t * N)];
+      tendril(x, yy + sgn * 4.5, 2.8, dir, 1.4, 0.45);
+    });
+    [0.68].forEach(t => {
+      const [x, yy] = pts[Math.round(t * N)];
+      stroke(`M${f(x)} ${f(yy)} L${f(x)} ${f(yy + 3)}`, 0.5);
+      grapes(x, yy + 4.5, 1.3, [3, 3, 2, 1]);
+    });
   }
-  stroke(d, 0.9);
-  // leaves at crests, tendrils at troughs, little grapes
-  [[0.25, -1], [0.75, -1]].forEach(([t, side]) => {
-    const [x, y] = pts[Math.round(t * N)];
-    leaf(x, y - 0.5, 13 * (1 - t * .25), dir * (t < .5 ? -25 : 25));
-  });
-  [[0.5, 1], [0.98, 1]].forEach(([t]) => {
-    const [x, y] = pts[Math.round(t * N)];
-    tendril(x, y + 5, 3, dir, 1.4, 0.45);
-  });
-  [0.08, 0.58].forEach(t => {
-    const [x, y] = pts[Math.round(t * N)];
-    stroke(`M${f(x)} ${f(y)} L${f(x)} ${f(y + 3)}`, 0.5);
-    grapes(x, y + 4.5, 1.3, [3, 3, 2, 1]);
-  });
+  // centre: grape cluster with leaves
+  leaf(cx - 3, y - 1, 11, -50);
+  leaf(cx + 3, y - 1, 11, 50);
+  grapes(cx, y + 3, 2.2, [4, 3, 2, 1]);
 }
-vine(-1); vine(1);
+garland(42, false);
 
-// Title block
-text(BOLD, 'ღვინის ალიანსი', cx, 170, 17);
-text(SEMI, 'GEORGIAN  WINE  ALLIANCE', cx, 186, 6.2, 0.22);
-
-// Divider with small diamond
-const dvY = 197;
-stroke(`M${cx - 60} ${dvY} L${cx - 6} ${dvY} M${cx + 6} ${dvY} L${cx + 60} ${dvY}`, 0.5);
+// Tagline block
+const dvY = 264;
+stroke(`M${cx - 70} ${dvY} L${cx - 6} ${dvY} M${cx + 6} ${dvY} L${cx + 70} ${dvY}`, 0.5);
 fill(`M${cx} ${dvY - 2.6} L${cx + 2.6} ${dvY} L${cx} ${dvY + 2.6} L${cx - 2.6} ${dvY} Z`);
-circle(cx - 63, dvY, 0.9); circle(cx + 63, dvY, 0.9);
+circle(cx - 73, dvY, 0.9); circle(cx + 73, dvY, 0.9);
+text(SEMI, '8000 წლის ტრადიცია', cx, 284, 9, 0.04);
 
-text(SEMI, '8000 წლის ტრადიცია', cx, 215, 7, 0.04);
+garland(312, false);
 
 // ---------- output ----------
-const body = out.join('\n');
-const svg = (bg, ink) => `<?xml version="1.0" encoding="UTF-8"?>
+const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}">
-<title>GWA gift box lid 350x250 mm</title>
-${bg}
-<g>${body.replaceAll(INK, ink).replaceAll('"#fff"', `"${bg ? 'url(#wood)' : '#fff'}"`)}</g>
+<title>GWA gift box lid ${W}x${H} mm</title>
+<g>${out.join('\n')}</g>
 </svg>`;
-
-const dest = process.argv[2];
-fs.mkdirSync(dest, { recursive: true });
-fs.writeFileSync(path.join(dest, 'gwa-box-lid-350x250.svg'), svg('', '#000'));
-module.exports = { body, W, H };
+fs.mkdirSync(process.argv[2], { recursive: true });
+fs.writeFileSync(path.join(process.argv[2], `gwa-box-lid-${W}x${H}.svg`), svg);
