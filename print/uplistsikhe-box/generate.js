@@ -136,6 +136,16 @@ out.push(`<rect x="${i2}" y="${i2}" width="${W - 2 * i2}" height="${H - 2 * i2}"
 const SITE = process.env.SITE || 'uplistsikheestate.ge';
 if (SITE) text(MARC, SITE, cx, 322, 5.5, 0.12);
 
+// Simple corner flourishes inside the inner frame
+{ const a = 19, L = 34;
+  const d = `M${a} ${a + L} L${a} ${a + 6} Q${a} ${a} ${a + 6} ${a} L${a + L} ${a}` +
+    ` M${a + L} ${a} C${a + L + 4} ${a} ${a + L + 5} ${a + 4} ${a + L + 2} ${a + 4.5} C${a + L} ${a + 4.7} ${a + L - .5} ${a + 2.6} ${a + L + 1} ${a + 2.2}` +
+    ` M${a} ${a + L} C${a} ${a + L + 4} ${a + 4} ${a + L + 5} ${a + 4.5} ${a + L + 2} C${a + 4.7} ${a + L} ${a + 2.6} ${a + L - .5} ${a + 2.2} ${a + L + 1}`;
+  const g = `<path d="${d}" fill="none" stroke="${INK}" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="M${a + 5} ${a + 3.4} L${a + 6.6} ${a + 5} L${a + 5} ${a + 6.6} L${a + 3.4} ${a + 5} Z" fill="${INK}"/>`;
+  [[1, 1, 0, 0], [-1, 1, W, 0], [1, -1, 0, H], [-1, -1, W, H]].forEach(([sx, sy, tx, ty]) =>
+    out.push(`<g transform="translate(${tx} ${ty}) scale(${sx} ${sy})">${g}</g>`)); }
+
 // Logo mark (capercaillie + MMXX), vectorised from the estate's own logo-mark.png
 { const bw = 80; embed(birdFile, cx - bw / 2, 92, bw); }
 text(MARC, 'ZEDAVELA', cx, 186, 12, 0.3);
