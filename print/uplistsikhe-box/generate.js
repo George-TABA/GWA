@@ -137,11 +137,11 @@ const SITE = process.env.SITE || 'uplistsikheestate.ge';
 if (SITE) text(MARC, SITE, cx, 322, 5.5, 0.12);
 
 // Logo mark (capercaillie + MMXX), vectorised from the estate's own logo-mark.png
-{ const bw = 62; embed(birdFile, cx - bw / 2, 104, bw); }
-text(MARC, 'ZEDAVELA', cx, 176, 10.4, 0.3);
+{ const bw = 80; embed(birdFile, cx - bw / 2, 92, bw); }
+text(MARC, 'ZEDAVELA', cx, 186, 12, 0.3);
 
-text(MARC, 'UPLISTSIKHE ESTATE', cx, 210, 16.5, 0.09);
-{ const y = 223; stroke(`M${cx - 40} ${y} L${cx - 5} ${y} M${cx + 5} ${y} L${cx + 40} ${y}`, 0.4);
+text(MARC, 'UPLISTSIKHE ESTATE', cx, 224, 19, 0.09);
+{ const y = 239; stroke(`M${cx - 46} ${y} L${cx - 5} ${y} M${cx + 5} ${y} L${cx + 46} ${y}`, 0.4);
   fill(`M${cx} ${y - 2} L${cx + 2} ${y} L${cx} ${y + 2} L${cx - 2} ${y} Z`); }
 
 { const y = 290; stroke(`M${cx - 70} ${y} L${cx - 6} ${y} M${cx + 6} ${y} L${cx + 70} ${y}`, 0.45);
