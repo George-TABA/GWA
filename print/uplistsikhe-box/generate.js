@@ -130,25 +130,19 @@ out.push(`<rect x="${o}" y="${o}" width="${W - 2 * o}" height="${H - 2 * o}" fil
 out.push(`<rect x="${i2}" y="${i2}" width="${W - 2 * i2}" height="${H - 2 * i2}" fill="none" stroke="${INK}" stroke-width="0.35"/>`);
 [[o, o], [W - o, o], [o, H - o], [W - o, H - o]].forEach(([x, y]) => {
   const s = 4;
-  fill(`M${x} ${y - s} L${x + s} ${y} L${x} ${y + s} L${x - s} ${y} Z M${x - 1.3} ${y} a1.3 1.3 0 1 0 2.6 0 a1.3 1.3 0 1 0 -2.6 0 Z`, 'fill-rule="evenodd"');
+  fill(`M${x} ${y - s} L${x + s} ${y} L${x} ${y + s} L${x - s} ${y} Z`);
 });
 
-text(GEO, 'ზედაველა', cx, 52, 8, 0.12);
 const SITE = process.env.SITE || 'uplistsikheestate.ge';
 if (SITE) text(MARC, SITE, cx, 322, 5.5, 0.12);
 
 // Logo mark (capercaillie + MMXX), vectorised from the estate's own logo-mark.png
-{ const bw = 62; embed(birdFile, cx - bw / 2, 62, bw); }
+{ const bw = 62; embed(birdFile, cx - bw / 2, 104, bw); }
+text(MARC, 'ZEDAVELA', cx, 176, 10.4, 0.3);
 
-text(MARC, 'UPLISTSIKHE ESTATE', cx, 146, 16.5, 0.09);
-{ const y = 158; stroke(`M${cx - 40} ${y} L${cx - 5} ${y} M${cx + 5} ${y} L${cx + 40} ${y}`, 0.4);
+text(MARC, 'UPLISTSIKHE ESTATE', cx, 210, 16.5, 0.09);
+{ const y = 223; stroke(`M${cx - 40} ${y} L${cx - 5} ${y} M${cx + 5} ${y} L${cx + 40} ${y}`, 0.4);
   fill(`M${cx} ${y - 2} L${cx + 2} ${y} L${cx} ${y + 2} L${cx - 2} ${y} Z`); }
-
-// Chateau: clean outline drawing (no shading) for easy laser work
-{ const sw = 264, k = sw / 640, x0 = cx - sw / 2, y0 = 180;
-  const g = require('./chateau.js')().map(([d, w]) =>
-    `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${f(w * 0.42 / k)}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
-  out.push(`<g transform="translate(${f(x0)} ${f(y0)}) scale(${f(k)}) translate(0 -40)">${g}</g>`); }
 
 { const y = 290; stroke(`M${cx - 70} ${y} L${cx - 6} ${y} M${cx + 6} ${y} L${cx + 70} ${y}`, 0.45);
   fill(`M${cx} ${y - 2.4} L${cx + 2.4} ${y} L${cx} ${y + 2.4} L${cx - 2.4} ${y} Z`);

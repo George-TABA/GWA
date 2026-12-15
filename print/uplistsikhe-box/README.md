@@ -2,9 +2,8 @@
 
 ზომა: **300 × 350 მმ** (განი × სიმაღლე, ვერტიკალური), მხოლოდ ზედა მხარე. ერთი ფერი — შავი ლაზერით იწვება.
 
-ზემოთ: ზედაველა. ელემენტები ეტიკეტიდან: როჭოს ლოგო + MMXX (uplistsikheestate.ge/brand/logo-mark.png-დან), UPLISTSIKHE ESTATE, მამულის ნახაზი, PRODUCT OF GEORGIA, uplistsikheestate.ge.
-ღვინის დასახელება, წელი, ALC და მოცულობა ყუთზე არ არის — ყუთი ყველა ღვინოს მოერგება.
-შატოს ნახაზი ხელახლაა დახატული სუფთა კონტურული ხაზებით, დაჩრდილვის გარეშე (`chateau.js`).
+ზემოდან ქვემოთ: როჭოს ლოგო + MMXX (uplistsikheestate.ge/brand/logo-mark.png-დან), ZEDAVELA, UPLISTSIKHE ESTATE, PRODUCT OF GEORGIA, uplistsikheestate.ge.
+ღვინის დასახელება, წელი და შენობის ნახაზი არ არის — ყუთი ყველა ღვინოს მოერგება.
 
 | ფაილი | დანიშნულება |
 |---|---|
