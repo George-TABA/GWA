@@ -130,25 +130,15 @@ out.push(`<rect x="${o}" y="${o}" width="${W - 2 * o}" height="${H - 2 * o}" fil
 out.push(`<rect x="${i2}" y="${i2}" width="${W - 2 * i2}" height="${H - 2 * i2}" fill="none" stroke="${INK}" stroke-width="0.35"/>`);
 [[o, o], [W - o, o], [o, H - o], [W - o, H - o]].forEach(([x, y]) => {
   const s = 4;
-  fill(`M${x} ${y - s} L${x + s} ${y} L${x} ${y + s} L${x - s} ${y} Z`);
-  out.push(`<circle cx="${x}" cy="${y}" r="1.3" fill="#fff"/>`);
+  fill(`M${x} ${y - s} L${x + s} ${y} L${x} ${y + s} L${x - s} ${y} Z M${x - 1.3} ${y} a1.3 1.3 0 1 0 2.6 0 a1.3 1.3 0 1 0 -2.6 0 Z`, 'fill-rule="evenodd"');
 });
 
 text(GEO, 'ზედაველა', cx, 52, 8, 0.12);
 const SITE = process.env.SITE || 'uplistsikheestate.ge';
 if (SITE) text(MARC, SITE, cx, 322, 5.5, 0.12);
 
-// Bird (traced from label) + feather knock-out lines to echo the original detail
-const bw = 54, bx = cx - bw / 2, by = 60;
-const bh = embed(birdFile, bx, by, bw);
-const P = (u, v) => `${f(bx + u * bw)} ${f(by + v * bh)}`;
-const ko = (d, w = 0.6) => out.push(`<path d="${d}" fill="none" stroke="#fff" stroke-width="${w}" stroke-linecap="round"/>`);
-const hub = [0.66, 0.66];
-[[0.50, 0.30], [0.58, 0.16], [0.70, 0.12], [0.82, 0.16], [0.92, 0.30]].forEach(([u, v]) =>
-  ko(`M${P(hub[0] + (u - hub[0]) * .25, hub[1] + (v - hub[1]) * .25)} L${P(hub[0] + (u - hub[0]) * .9, hub[1] + (v - hub[1]) * .9)}`));
-ko(`M${P(0.66, 0.62)} C${P(0.75, 0.50)} ${P(0.90, 0.48)} ${P(0.95, 0.58)}`, 0.55);
-ko(`M${P(0.30, 0.52)} C${P(0.36, 0.72)} ${P(0.50, 0.86)} ${P(0.66, 0.84)}`, 0.65);
-text(CINB, 'MMXX', cx, by + bh + 11, 10, 0.06);
+// Logo mark (capercaillie + MMXX), vectorised from the estate's own logo-mark.png
+{ const bw = 62; embed(birdFile, cx - bw / 2, 62, bw); }
 
 text(MARC, 'UPLISTSIKHE ESTATE', cx, 146, 16.5, 0.09);
 { const y = 158; stroke(`M${cx - 40} ${y} L${cx - 5} ${y} M${cx + 5} ${y} L${cx + 40} ${y}`, 0.4);
