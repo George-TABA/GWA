@@ -134,7 +134,9 @@ out.push(`<rect x="${i2}" y="${i2}" width="${W - 2 * i2}" height="${H - 2 * i2}"
   out.push(`<circle cx="${x}" cy="${y}" r="1.3" fill="#fff"/>`);
 });
 
-text(MARC, 'ESTATE BOTTLED', cx, 52, 6, 0.2);
+text(GEO, 'ზედაველა', cx, 52, 8, 0.12);
+const SITE = process.env.SITE || '';
+if (SITE) text(MARC, SITE, cx, 322, 5.5, 0.12);
 
 // Bird (traced from label) + feather knock-out lines to echo the original detail
 const bw = 54, bx = cx - bw / 2, by = 60;
