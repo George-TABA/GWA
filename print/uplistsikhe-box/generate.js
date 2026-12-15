@@ -135,7 +135,7 @@ out.push(`<rect x="${i2}" y="${i2}" width="${W - 2 * i2}" height="${H - 2 * i2}"
 });
 
 text(GEO, 'ზედაველა', cx, 52, 8, 0.12);
-const SITE = process.env.SITE || '';
+const SITE = process.env.SITE || 'uplistsikheestate.ge';
 if (SITE) text(MARC, SITE, cx, 322, 5.5, 0.12);
 
 // Bird (traced from label) + feather knock-out lines to echo the original detail
