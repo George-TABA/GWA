@@ -32,7 +32,7 @@
   header .mark { width: 18mm; height: auto; display: block; margin: 0 auto 1.6mm; color: var(--wine); }
   header .estate { font-family: "Marcellus", serif; letter-spacing: .14em; font-size: 13.5pt; line-height: 1.1; }
   header .place { font-family: "Marcellus", serif; letter-spacing: .34em; font-size: 7.5pt; margin-top: 1.2mm; color: var(--muted); }
-  header h1 { font-family: "Serif Geo", serif; font-weight: 700; font-size: 15.5pt; margin-top: 3mm; line-height: 1.3; }
+  header h1 { font-family: "Serif Geo", serif; font-weight: 700; font-size: 14pt; margin-top: 3mm; line-height: 1.3; }
   header .lead { color: var(--muted); font-size: 9.2pt; margin-top: .6mm; }
 
   .divider { display: flex; align-items: center; justify-content: center; gap: 2.4mm; margin: 2.6mm auto 0; width: 70mm; color: var(--wine); }
@@ -54,8 +54,11 @@
   .serve dt { font-weight: 600; color: var(--wine); }
   .serve dd { color: var(--ink); }
 
-  footer { position: absolute; left: 17mm; right: 17mm; bottom: 13mm; text-align: center; }
+  footer { position: absolute; left: 17mm; right: 17mm; bottom: 12mm; text-align: center; }
   footer .cheers { font-family: "Serif Geo", serif; font-weight: 700; color: var(--wine); font-size: 12pt; }
+  header .alliance { font-family: "Serif Geo", serif; font-weight: 700; font-size: 18pt; letter-spacing: .02em; line-height: 1.3; margin-top: 2mm; }
+  .divider.top { margin: 2.4mm auto 0; width: 90mm; }
+  footer .gwa { display: block; width: 25mm; height: 25mm; margin: 1.6mm auto 0; }
   footer .site { font-family: "Marcellus", serif; letter-spacing: .14em; font-size: 8pt; color: var(--muted); margin-top: .8mm; }
 </style>
 </head>
@@ -68,9 +71,8 @@
   <svg class="corner br" viewBox="0 0 22 22"><path d="M1 21 V5 Q1 1 5 1 H21" fill="none" stroke="currentColor" stroke-width=".35" stroke-linecap="round"/><path d="M5 2.9 L7.1 5 L5 7.1 L2.9 5 Z" fill="currentColor"/></svg>
 
   <header>
-    <img class="mark" src="logo-mark-wine.svg" alt="">
-    <div class="estate">UPLISTSIKHE ESTATE</div>
-    <div class="place">ZEDAVELA</div>
+    <div class="alliance">ქართული ღვინის ალიანსი</div>
+    <div class="divider top"><i></i></div>
     <h1>სასაჩუქრე ნაკრები</h1>
     <div class="lead">სამი ქართული ღვინო — სამი ჯიში, სამი ხასიათი</div>
     <div class="divider"><i></i></div>
@@ -134,7 +136,7 @@
 
   <footer>
     <div class="cheers">გაუმარჯოს!</div>
-    <div class="site">UPLISTSIKHEESTATE.GE</div>
+    <img class="gwa" src="gwa-logo.svg" alt="ქართული ღვინის ალიანსი">
   </footer>
 </div>
 </body>
