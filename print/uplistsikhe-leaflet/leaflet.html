@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<title>უფლისციხის მამული — ლიფლეტი</title>
+<style>
+  @font-face { font-family: "Sans Geo"; src: url(fonts/noto-sans-georgian-georgian-400-normal.woff) format("woff"); font-weight: 400; unicode-range: U+10A0-10FF, U+1C90-1CBF, U+2D00-2D2F; }
+  @font-face { font-family: "Sans Geo"; src: url(fonts/noto-sans-georgian-latin-400-normal.woff) format("woff"); font-weight: 400; unicode-range: U+0000-00FF, U+2000-206F, U+2100-214F; }
+  @font-face { font-family: "Sans Geo"; src: url(fonts/noto-sans-georgian-georgian-600-normal.woff) format("woff"); font-weight: 600; unicode-range: U+10A0-10FF, U+1C90-1CBF, U+2D00-2D2F; }
+  @font-face { font-family: "Sans Geo"; src: url(fonts/noto-sans-georgian-latin-600-normal.woff) format("woff"); font-weight: 600; unicode-range: U+0000-00FF, U+2000-206F, U+2100-214F; }
+  @font-face { font-family: "Serif Geo"; src: url(fonts/noto-serif-georgian-georgian-600-normal.woff) format("woff"); font-weight: 600; unicode-range: U+10A0-10FF, U+1C90-1CBF, U+2D00-2D2F; }
+  @font-face { font-family: "Serif Geo"; src: url(fonts/noto-serif-georgian-georgian-700-normal.woff) format("woff"); font-weight: 700; unicode-range: U+10A0-10FF, U+1C90-1CBF, U+2D00-2D2F; }
+  @font-face { font-family: "Serif Geo"; src: url(fonts/noto-serif-georgian-latin-600-normal.woff) format("woff"); font-weight: 600 700; unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: "Marcellus"; src: url(fonts/marcellus-latin-400-normal.woff) format("woff"); }
+
+  @page { size: A4; margin: 0; }
+  :root { --ink: #2b1d18; --wine: #561f1c; --muted: #6e5a50; --rule: #b89b86; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 210mm; height: 297mm; }
+  body { font-family: "Sans Geo", sans-serif; color: var(--ink); background: #fff; font-size: 9.2pt; line-height: 1.52; }
+
+  .page { position: relative; width: 210mm; height: 297mm; padding: 13mm 17mm 12mm; }
+  .frame { position: absolute; inset: 7mm; border: 0.5mm solid var(--wine); }
+  .frame::after { content: ""; position: absolute; inset: 1.4mm; border: 0.15mm solid var(--wine); }
+  .corner { position: absolute; width: 22mm; height: 22mm; color: var(--wine); }
+  .corner.tl { top: 10.5mm; left: 10.5mm; }
+  .corner.tr { top: 10.5mm; right: 10.5mm; transform: scaleX(-1); }
+  .corner.bl { bottom: 10.5mm; left: 10.5mm; transform: scaleY(-1); }
+  .corner.br { bottom: 10.5mm; right: 10.5mm; transform: scale(-1, -1); }
+
+  header { text-align: center; color: var(--wine); }
+  header .mark { width: 18mm; height: auto; display: block; margin: 0 auto 1.6mm; color: var(--wine); }
+  header .estate { font-family: "Marcellus", serif; letter-spacing: .14em; font-size: 13.5pt; line-height: 1.1; }
+  header .place { font-family: "Marcellus", serif; letter-spacing: .34em; font-size: 7.5pt; margin-top: 1.2mm; color: var(--muted); }
+  header h1 { font-family: "Serif Geo", serif; font-weight: 700; font-size: 14pt; margin-top: 3mm; line-height: 1.3; }
+  header .lead { font-family: "Serif Geo", serif; font-weight: 600; color: var(--wine); font-size: 14pt; line-height: 1.35; margin-top: 3.2mm; }
+
+  .divider { display: flex; align-items: center; justify-content: center; gap: 2.4mm; margin: 3.6mm auto 0; width: 70mm; color: var(--wine); }
+  .divider::before, .divider::after { content: ""; flex: 1; border-top: 0.2mm solid var(--rule); }
+  .divider i { width: 2mm; height: 2mm; background: currentColor; transform: rotate(45deg); }
+
+  .wine { display: grid; grid-template-columns: 13mm 1fr; column-gap: 4mm; padding: 4.4mm 0 4mm; border-bottom: 0.2mm solid #e4d6cb; }
+  .wine:last-of-type { border-bottom: 0; }
+  .num { font-family: "Marcellus", serif; color: var(--wine); font-size: 20pt; line-height: 1; text-align: center; padding-top: 1mm; }
+  .num small { display: block; width: 6mm; margin: 2mm auto 0; border-top: 0.25mm solid var(--rule); }
+  h2 { font-family: "Serif Geo", serif; font-weight: 700; font-size: 14pt; color: var(--wine); line-height: 1.25; }
+  h2 .lat { font-family: "Marcellus", serif; font-weight: 400; font-size: 9pt; letter-spacing: .12em; color: var(--muted); margin-left: 2mm; white-space: nowrap; }
+  .producer { font-weight: 600; font-size: 8.6pt; color: var(--ink); margin-top: .4mm; }
+  .facts { display: flex; flex-wrap: wrap; gap: 1.2mm 1.6mm; margin: 1.5mm 0 1.6mm; }
+  .facts span { border: 0.2mm solid var(--rule); border-radius: 1mm; padding: .3mm 1.8mm; font-size: 7.8pt; color: var(--muted); line-height: 1.5; }
+  .facts b { font-weight: 600; color: var(--ink); }
+  .wine p { text-align: left; }
+  .serve { display: grid; grid-template-columns: auto 1fr; gap: 0 2mm; margin-top: 1.6mm; font-size: 8.6pt; line-height: 1.45; }
+  .serve dt { font-weight: 600; color: var(--wine); }
+  .serve dd { color: var(--ink); }
+
+  .ue-corner { position: absolute; top: 12.5mm; left: 12.5mm; height: 23mm; }
+  header .lead { font-size: 12.5pt; }
+  header .intro { color: var(--muted); font-size: 8.8pt; line-height: 1.5; max-width: 128mm; margin: 2.4mm auto 0; }
+  .site { position: absolute; left: 0; right: 0; bottom: 12.5mm; text-align: center; font-family: "Marcellus", serif; letter-spacing: .16em; font-size: 8.5pt; color: var(--muted); }
+  .wlogo { float: right; margin: 0 0 1.5mm 4mm; display: block; }
+  .wlogo.uplis { height: 24mm; }
+  .wlogo.ruis { height: 23mm; }
+  .wlogo.q39 { width: 33mm; margin-top: 2.5mm; }
+  header .alliance { font-family: "Serif Geo", serif; font-weight: 700; font-size: 18pt; letter-spacing: .02em; line-height: 1.3; margin-top: 2mm; }
+  .divider.top { margin: 2.4mm auto 0; width: 90mm; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="frame"></div>
+  <img class="ue-corner" src="uplistsikhe-logo.svg" alt="Uplistsikhe Estate">
+  <svg class="corner tr" viewBox="0 0 22 22"><path d="M1 21 V5 Q1 1 5 1 H21" fill="none" stroke="currentColor" stroke-width=".35" stroke-linecap="round"/><path d="M5 2.9 L7.1 5 L5 7.1 L2.9 5 Z" fill="currentColor"/></svg>
+  <svg class="corner bl" viewBox="0 0 22 22"><path d="M1 21 V5 Q1 1 5 1 H21" fill="none" stroke="currentColor" stroke-width=".35" stroke-linecap="round"/><path d="M5 2.9 L7.1 5 L5 7.1 L2.9 5 Z" fill="currentColor"/></svg>
+  <svg class="corner br" viewBox="0 0 22 22"><path d="M1 21 V5 Q1 1 5 1 H21" fill="none" stroke="currentColor" stroke-width=".35" stroke-linecap="round"/><path d="M5 2.9 L7.1 5 L5 7.1 L2.9 5 Z" fill="currentColor"/></svg>
+
+  <header>
+    <div class="alliance">უფლისციხის მამული</div>
+    <div class="divider top"><i></i></div>
+    <div class="lead">ზედაველას ფერდობიდან — სამი ღვინო, სამი ხასიათი</div>
+    <div class="intro">მამული 2020 წელს ოთხმა პარტნიორმა დააარსა. მარანი ამუშავებს საკუთარ 10 ჰექტარ ვენახს და იმავე მიკროზონაში შერჩეულ საუკეთესო ვენახებს — შიდა ქართლში, მდინარეებს ტანასა და თეძმას შორის.</div>
+    <div class="divider"><i></i></div>
+  </header>
+
+  <section class="wine">
+    <div class="num">I<small></small></div>
+    <div>
+      <h2>ზედაველა ბრუტი რეზერვი <span class="lat">ZEDAVELA BRUT RESERVE</span></h2>
+      <div class="producer">ზედაველა, შიდა ქართლი · 2022</div>
+      <div class="facts">
+        <span><b>ცქრიალა თეთრი</b></span>
+        <span>ჯიშები: <b>ჩინური, გორული მწვანე</b></span>
+        <span>ტრადიციული მეთოდი · <b>3 წელი ლექზე</b></span>
+        <span>დოზაჟი <b>0 გ/ლ</b></span>
+        <span>ალკ. <b>12%</b></span>
+      </div>
+      <p>მამულის ფლაგმანი ცქრიალა ღვინო, დამზადებული ტრადიციული მეთოდით — მეორადი დუღილი ბოთლში და სამწლიანი დავარგება ლექზე. წვრილი, ხანგრძლივი ბუშტუკები და დახვეწილი, დაბალანსებული გემო იხსნება ბრიოშისა და შემწვარი თხილის არომატით, რომელსაც კურკოვანი ხილისა და ციტრუსის ფენები ემატება და დაბოლოებაზე დიდხანს რჩება.</p>
+      <dl class="serve">
+        <dt>მიირთვით</dt><dd>სადღესასწაულო აპერიტივად, ხიზილალასთან, შემწვარ ზღვის პროდუქტებთან და კარაქიან საუზმეულებთან</dd>
+        <dt>ტემპერატურა</dt><dd>6–8 °C</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wine">
+    <div class="num">II<small></small></div>
+    <div>
+      <h2>გორული მწვანე <span class="lat">GORULI MTSVANE</span></h2>
+      <div class="producer">ზედაველა, შიდა ქართლი · 2025</div>
+      <div class="facts">
+        <span><b>თეთრი მშრალი</b></span>
+        <span>ჯიში: <b>გორული მწვანე (100%)</b></span>
+        <span>კლასიკური მეთოდი · <b>დავარგება ლექზე</b></span>
+        <span>ალკ. <b>13.2%</b></span>
+      </div>
+      <p>ქართული თეთრი ღვინო, რომელიც იხსნება ციტრუსისა და ეგზოტიკური ხილის ხალისიანი არომატებით; მათ ცოცხალი, მკვეთრი მჟავიანობა და ხანგრძლივი დაბოლოება აბალანსებს. ლექზე ხანგრძლივი დავარგება (sur lie) ღვინოს დამატებით სტრუქტურას, ტექსტურასა და სხეულს სძენს — ეს ავთენტური გორული მწვანეს ხელოვნების ნიშანია.</p>
+      <dl class="serve">
+        <dt>მიირთვით</dt><dd>ახალ თხის ყველთან, ზღვის პროდუქტებთან და ნიჟარებთან, მსუბუქ ქართულ სალათებთან და ნაზ თეთრი ხორცის კერძებთან</dd>
+        <dt>ტემპერატურა</dt><dd>10–12 °C</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wine">
+    <div class="num">III<small></small></div>
+    <div>
+      <h2>შავკაპინო ქვევრის <span class="lat">SHAVKAPINOT QVEVRI</span></h2>
+      <div class="producer">ზედაველა, შიდა ქართლი · 2023</div>
+      <div class="facts">
+        <span><b>წითელი მშრალი</b></span>
+        <span>ჯიშები: <b>შავკაპიტო, პინო ნუარი</b></span>
+        <span>ქვევრი ჭაჭაზე · <b>15+ თვე ფრანგულ მუხაში</b></span>
+        <span>ალკ. <b>12.7%</b></span>
+      </div>
+      <p>იშვიათი ნაზავი ავტოქტონური შავკაპიტოსი და საერთაშორისო პინო ნუარისა. ღვინო ქვევრშია დადუღებული ჭაჭასთან ერთად და 4 თვემდე იქვე დავარგებული, შემდეგ კი მინიმუმ 15 თვე ფრანგული მუხის კასრებში ძველდება. წითელი კენკრის, ტყის ხილისა და თბილი სანელებლების ნოტები გადადის ხავერდოვან, რბილ ტანინებსა და მშვენივრად დაბალანსებულ მჟავიანობაში.</p>
+      <dl class="serve">
+        <dt>მიირთვით</dt><dd>წითელი ხორცის კერძებთან, შემწვარ ან მოშუშულ ფრინველთან, დავარგებულ ყველებთან და სოკოს კერძებთან</dd>
+        <dt>ტემპერატურა</dt><dd>15–17 °C</dd>
+      </dl>
+    </div>
+  </section>
+
+  <div class="site">UPLISTSIKHEESTATE.GE</div>
+</div>
+</body>
+</html>
